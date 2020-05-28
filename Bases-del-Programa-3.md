@@ -1,6 +1,6 @@
 ### Desarollo de la partida una vez terminado el primer turno
 
-Como ya se ha jugado la primera ficha en el tablero, ahora los jugadores juegan por turnos colocando piezas con numero igual al de uno de los margenes del tablero o robando piezas del pozo (si no pueden jugar)
+Como ya se ha jugado la primera ficha en el tablero, ahora los jugadores juegan por turnos colocando piezas con numero igual al de uno de los margenes del tablero o robando piezas del pozo (si no pueden jugar).
 ```
 do //este bucle contiene el desarrollo de la partida
 	{
@@ -66,9 +66,9 @@ Más adelante se cubre la parte del elemento gráfico, en esta página esas line
 
 Como se puede observar en el programa arriba, se hace uso de la funcion **siguienteturno** para pasar de jugador.
 
-La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que dicho jugador juega tres veces de seguida en el tablero, entonces se atribuye victoria automática a dicho jugador
+La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que dicho jugador juega tres veces de seguida en el tablero, entonces se atribuye victoria automática a dicho jugador.
 
-en el turno del jugador 1 se llama la funcion **jugadorlocal** que permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno)
+En el turno del jugador 1 se llama la funcion **jugadorlocal** que permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno).
 ```
 case 0: // turno del jugador 1
 	jugadorlocal(fichas, fichasjugador1, tablero, &contadortableroderecha, &contadortableroizquierda, contadorpozo, &repeticion, &final);
@@ -81,8 +81,9 @@ case 0: // turno del jugador 1
 		ganador=1;
 	break;
 ```
-Siendo que la funcion **jugadorlocal** hace uso de una otra funcion **analiza** para saber si la jugada escogida por el jugador es permitida y de la variable del programa _contadorpozo_ que representa cuantas fichas quedan en el pozo (para saber si se puede robar ficha)
+Siendo que la funcion **jugadorlocal** hace uso de una otra funcion **analiza** para saber si la jugada escogida por el jugador es permitida y de la variable del programa _contadorpozo_ que representa cuantas fichas quedan en el pozo (para saber si se puede robar ficha).
 
+Una vez selecionada una jugada posible, se llama **colocarderecha** o **colocarizquierda** dependiendo del lado del que se vaya a jugar la pieza.
 ```
 void jugadorlocal(ficha fichas[], int fichasjugador1[], int tablero[], int *contadortableroderecha, int *contadortableroizquierda, int contadorpozo, int *repeticion, int *final)
 {
