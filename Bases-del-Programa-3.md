@@ -69,11 +69,11 @@ Más adelante se cubre la parte del elemento gráfico, en esta página esas line
 
 Como se puede observar en el programa arriba, se hace uso de la funcion **siguienteturno** para pasar de jugador.
 
-La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que dicho jugador juega tres veces de seguida en el tablero, entonces se atribuye victoria automática a dicho jugador.
+La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que se pasa el turno tres veces y nadie puede colocar en el tablero, entonces se atribuye victoria automática al ultimo jugador que ha colocado.
 
 En el turno del jugador 1 se permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno).
 
-Siendo que la funcion **jugadorlocal** hace uso de una otra funcion **analiza** para saber si la jugada escogida por el jugador es permitida y de la variable del programa _contadorpozo_ que representa cuantas fichas quedan en el pozo (para saber si se puede robar ficha).
+Siendo que la parte del jugador local (removida para fácil lectura) hace uso de una otra funcion **analiza** para saber si la jugada escogida por el jugador es permitida y de la variable del programa _contadorpozo_ que representa cuantas fichas quedan en el pozo (para saber si se puede robar ficha).
 
 Una vez selecionada una jugada posible, se llama **colocarderecha** o **colocarizquierda** dependiendo del lado del que se vaya a jugar la pieza. (en esta siguiente parte se mantiene la parte de funciones gráficas para no romper demasiado la estructura del programa)
 ```
@@ -249,3 +249,4 @@ case 0: // turno del jugador 1
 						ganador=1;
 
 ```
+Aqui se ve como el jugador puede seleccionar su jugada o pasar turno dependiendo de si sus fichas permiten una jugada, y en el caso de que no se pueda jugar, y si se puede robar, las regas obligan al jugador a hacerlo
