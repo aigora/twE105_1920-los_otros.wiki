@@ -9,7 +9,10 @@ do //este bucle contiene el desarrollo de la partida
 			switch(turno)
 			{
 				case 0: // turno del jugador 1
-					jugadorlocal(fichas, fichasjugador1, tablero, &contadortableroderecha, &contadortableroizquierda, contadorpozo, &repeticion, &final);
+					// aqui va la parte del jugador local, la quito para facilidad de lectura y explicación
+
+
+&contadortableroizquierda, contadorpozo, &repeticion, &final);
 					if(repeticion==0&&contadorpozo!=-1)
 					{
 						robarficha(fichasjugador1, pozo, &contadorpozo);
@@ -68,82 +71,181 @@ Como se puede observar en el programa arriba, se hace uso de la funcion **siguie
 
 La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que dicho jugador juega tres veces de seguida en el tablero, entonces se atribuye victoria automática a dicho jugador.
 
-En el turno del jugador 1 se llama la funcion **jugadorlocal** que permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno).
-```
-case 0: // turno del jugador 1
-	jugadorlocal(fichas, fichasjugador1, tablero, &contadortableroderecha, &contadortableroizquierda, contadorpozo, &repeticion, &final);
-	if(repeticion==0&&contadorpozo!=-1)
-	{
-		robarficha(fichasjugador1, pozo, &contadorpozo);
-	}
+En el turno del jugador 1 se permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno).
 
-	if(repeticion==1)
-		ganador=1;
-	break;
-```
 Siendo que la funcion **jugadorlocal** hace uso de una otra funcion **analiza** para saber si la jugada escogida por el jugador es permitida y de la variable del programa _contadorpozo_ que representa cuantas fichas quedan en el pozo (para saber si se puede robar ficha).
 
-Una vez selecionada una jugada posible, se llama **colocarderecha** o **colocarizquierda** dependiendo del lado del que se vaya a jugar la pieza.
+Una vez selecionada una jugada posible, se llama **colocarderecha** o **colocarizquierda** dependiendo del lado del que se vaya a jugar la pieza. (en esta siguiente parte se mantiene la parte de funciones gráficas para no romper demasiado la estructura del programa)
 ```
-void jugadorlocal(ficha fichas[], int fichasjugador1[], int tablero[], int *contadortableroderecha, int *contadortableroizquierda, int contadorpozo, int *repeticion, int *final)
-{
-	int i, eleccion, posibilidad=0, eleccionficha, eleccionlado;
-	for(i=0; i<27; i++) // este bucle sirve para comprobar si puede poner alguna ficha
-		analiza(fichas, fichasjugador1, tablero, contadortableroderecha, contadortableroizquierda, &posibilidad, i);
-	do
-	{
-		printf("Opciones para este turno:\n");
-		printf("1: Poner ficha\n");
-		if(contadorpozo!=-1)
-			printf("2: Robar ficha\n");
-		if(contadorpozo==-1)
-			printf("2: No puedo colocar\n");
-		scanf("%i",&eleccion);
-		if(posibilidad==0&&eleccion==1)
-		{
-			do
-			{
-				if(contadorpozo!=-1)
-					printf("No puede poner ficha. Hay que robar\n");
-				if(contadorpozo==-1)
-					printf("No puede poner ficha. Hay que pasar.\n");
-				scanf("%i",&eleccion);
-			}while(eleccion!=2);
-		}
-	} while(eleccion<1||eleccion>2);
+case 0: // turno del jugador 1
+	eleccion=0;
 	posibilidad=0;
-	switch(eleccion)
-	{
-		case 1: // en el caso de que se haya escojido poner ficha y se pueda poner
-			printf("Escoja que ficha quiere poner (empieza por la ficha 1):\n");
-			scanf("%i",&eleccionficha);
-			analiza(fichas, fichasjugador1, tablero, contadortableroderecha, contadortableroizquierda, &posibilidad, eleccionficha-1);
-			while(posibilidad==0)
-			{
-				printf("Esa ficha no se puede poner, escoja otra.\n");
-				scanf("%i",&eleccionficha);
-				analiza(fichas, fichasjugador1, tablero, contadortableroderecha, contadortableroizquierda, &posibilidad, eleccionficha-1);
-			}
-			if(posibilidad==1)
-				colocarderecha(fichas, fichasjugador1, tablero, contadortableroderecha, eleccionficha-1);
-			if(posibilidad==2)
-				colocarizquierda(fichas, fichasjugador1, tablero, contadortableroizquierda, eleccionficha-1);
-			if(posibilidad==3)
-			{
-				printf("¿Por que lado la quiere colocar?\n1: Derecha\n2: Izquierda\n");
-				scanf("%i",&eleccionlado);
-				if(eleccionlado==1)
-					colocarderecha(fichas, fichasjugador1, tablero, contadortableroderecha, eleccionficha-1);
-				if(eleccionlado==2)
-					colocarizquierda(fichas, fichasjugador1, tablero, contadortableroizquierda, eleccionficha-1);
-			}
-			*repeticion=1;
-			*final=0;
-			break;
-		case 2:
-			*repeticion=0;
-			break;
-	}
-}
+	eleccionficha=0;
+	eleccionlado=0;
+	numerofichas=0;
+	for(i=0; i<28; i++)
+        	{
+                	analiza(fichas, fichasjugador1, tablero, &contadortableroderecha, &contadortableroizquierda, &posibilidad, i);
+                        if(fichasjugador1[i]!=0)
+                            numerofichas+=1;
+                    }
+                    if(contadorpozo!=-1)
+                        opcionlocal=SDL_LoadBMP("Poner-Robar.bmp");
+                    if(contadorpozo==-1)
+                        opcionlocal=SDL_LoadBMP("Poner-Pasar.bmp");
+                    destlocal.x=750;
+                    destlocal.y=0;
+                    destlocal.w=opcionlocal->w;
+                    destlocal.h=opcionlocal->h;
+                    SDL_BlitSurface(opcionlocal,NULL,windowSurface,&destlocal);
+                    do
+                    {
+                        running = true;
+                        while(running)
+                        {
+                            SDL_UpdateWindowSurface(window);
+                            start = SDL_GetTicks();
+                            while(SDL_PollEvent(&windowEvent))
+                            {
+                                switch(windowEvent.type)
+                                {
+                                    case SDL_QUIT:
+                                        running = false;
+                                        break;
+                                    case SDL_MOUSEBUTTONDOWN:
+                                        x = windowEvent.button.x;
+                                        y = windowEvent.button.y;
+                                        if(x>=760&&x<=890&&y>=243&&y<=290)
+                                            eleccion=1;
+                                        if(x>=760&&x<=890&&y>=459&&y<=506)
+                                            eleccion=2;
+                                        running = false;
+                                        break;
+                                }
+                            }
+                        }
+                    } while((posibilidad==0&&eleccion==1)||(eleccion==0));
+                    posibilidad=0;
+                    opcionlocal=SDL_LoadBMP("negro.bmp");
+                    SDL_BlitSurface(opcionlocal,NULL,windowSurface,&destlocal);
+                    switch(eleccion)
+                    {
+                        case 1: // en el caso de que se haya escojido poner ficha y se pueda poner
+                            running = true;
+                            while(running)
+                            {
+                                SDL_UpdateWindowSurface(window);
+                                start = SDL_GetTicks();
+                                while(SDL_PollEvent(&windowEvent))
+                                {
+                                    switch(windowEvent.type)
+                                    {
+                                        case SDL_QUIT:
+                                            running = false;
+                                            break;
+                                        case SDL_MOUSEBUTTONDOWN:
+                                            x = windowEvent.button.x;
+                                            y = windowEvent.button.y;
+                                            for(i=0; i<numerofichas; i++)
+                                            {
+                                                if(jugadores==4)
+                                                {
+                                                    if(x>=248+37*i&&x<=281+37*i&&y>=658&&y<=723)
+                                                        eleccionficha=i+1;
+                                                }
+                                                if(jugadores==3)
+                                                {
+                                                    if(x>=220+36*i&&x<=253+36*i&&y>=658&&y<=723)
+                                                        eleccionficha=i+1;
+                                                }
+                                                if(jugadores==2)
+                                                {
+                                                    if(x>=167+36*i&&x<=200+36*i&&y>=658&&y<=723)
+                                                        eleccionficha=i+1;
+                                                }
+                                            }
+                                            analiza(fichas, fichasjugador1, tablero, &contadortableroderecha, &contadortableroizquierda, &posibilidad, eleccionficha-1);
+                                            if(posibilidad==0)
+                                                posibilidad=0;
+                                            else
+                                                running = false;
+                                            break;
+                                    }
+                                }
+                            }
+                            if(posibilidad==1)
+                                colocarderecha(fichas, fichasjugador1, tablero, &contadortableroderecha, eleccionficha-1);
+                            if(posibilidad==2)
+                                colocarizquierda(fichas, fichasjugador1, tablero, &contadortableroizquierda, eleccionficha-1);
+                            if(posibilidad==3)
+                            {
+                                opcionlocal=SDL_LoadBMP("Izq-Dcha.bmp");
+                                SDL_BlitSurface(opcionlocal,NULL,windowSurface,&destlocal);
+                                do
+                                {
+                                    running = true;
+                                    while(running)
+                                    {
+                                        SDL_UpdateWindowSurface(window);
+                                        start = SDL_GetTicks();
+                                        while(SDL_PollEvent(&windowEvent))
+                                        {
+                                            switch(windowEvent.type)
+                                            {
+                                                case SDL_QUIT:
+                                                    running = false;
+                                                    break;
+                                                case SDL_MOUSEBUTTONDOWN:
+                                                    x = windowEvent.button.x;
+                                                    y = windowEvent.button.y;
+                                                    if(x>=760&&x<=890&&y>=243&&y<=290)
+                                                        eleccionlado=2;
+                                                    if(x>=760&&x<=890&&y>=459&&y<=506)
+                                                        eleccionlado=1;
+                                                    running = false;
+                                                    break;
+                                            }
+                                        }
+                                    }
+                                } while(eleccionlado==0);
+                                if(eleccionlado==1)
+                                    colocarderecha(fichas, fichasjugador1, tablero, &contadortableroderecha, eleccionficha-1);
+                                if(eleccionlado==2)
+                                    colocarizquierda(fichas, fichasjugador1, tablero, &contadortableroizquierda, eleccionficha-1);
+                            }
+                            repeticion=1;
+                            final=0;
+                            break;
+                        case 2:
+                            repeticion=0;
+                            break;
+                    }
+                    opcionlocal=SDL_LoadBMP("negro.bmp");
+                    SDL_BlitSurface(opcionlocal,NULL,windowSurface,&destlocal);
+					if(repeticion==0&&contadorpozo!=-1)
+					{
+						robarficha(fichasjugador1, pozo, &contadorpozo);
+						imprimirfondo(fondo, turnoimagen, windowSurface, destturno, jugadores, turno);
+						imprimirtablero(tablerografico, windowSurface, desttablero, tablero);
+                        if(jugadores==2)
+                            imprimirfichas2jugadores(ficha1, ficha2, ficha3, windowSurface, dest1, dest2, dest3, fichasjugador1, fichasjugador2, pozo);
+                        if(jugadores==3)
+                            imprimirfichas3jugadores(ficha1, ficha2, ficha3, ficha4, windowSurface, dest1, dest2, dest3, dest4, fichasjugador1, fichasjugador2, fichasjugador3, pozo);
+                        if(jugadores==4)
+                            imprimirfichas4jugadores(ficha1, ficha2, ficha3, ficha4, windowSurface, dest1, dest2, dest3, dest4, fichasjugador1, fichasjugador2, fichasjugador3, fichasjugador4);
+                        while(true)
+                        {
+                            if(SDL_PollEvent(&windowEvent))
+                            {
+                                if(SDL_QUIT==windowEvent.type)
+                                {
+                                    break;
+                                }
+                            }
+                            SDL_UpdateWindowSurface(window);
+                        }
+					}
+					if(repeticion==1)
+						ganador=1;
 
 ```
