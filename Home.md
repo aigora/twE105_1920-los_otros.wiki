@@ -2,7 +2,7 @@
 
 El proyecto de Dominó tiene como objetivo crear una aplicacíon que permita al utilizador jugar dominó contra varios jugadores automáticos (1-3 CPUs). Para ello hace uso de un programa principal, el menu de juego, donde se introduce los datos de la partida (número de jgadores, dificultad del CPU o si se desea reanudar una partida dejada a medio).
 
-Una vez inicializada la partida, se hace uso de la función **modomultijugador** que es la función central del juego. En el funcionamiento del programa figuran algunas variables y vectores importantes, basados en la estructura **ficha** de programa, que contiene a dos numeros para simular cada pieza de un juego de dominó.
+Una vez inicializada la partida, se hace uso de la función **modomultijugador** que es la función central del juego. En el funcionamiento del programa figuran algunas variables y vectores importantes, basados en la estructura "ficha" de programa, que contiene a dos numeros para simular cada pieza de un juego de dominó.
 
 ```
 typedef struct
