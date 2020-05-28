@@ -1,6 +1,6 @@
 ### Conceptos centrales del funcionamiento del Programa - Creación y uso de fichas
 
-En el programa, para que el tablero, el pozo y los jugadores tengan piezas, en lugar de crear objetos para cada ficha individual lo que se hizo ue crear un vector de tipo **ficha**
+En el programa, para que el tablero, el pozo y los jugadores tengan piezas, en lugar de crear objetos para cada ficha individual lo que se hizo fue crear un vector de tipo **ficha**
 ```
 
 ficha fichas[29];
