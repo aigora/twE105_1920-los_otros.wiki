@@ -11,7 +11,7 @@ La variable _dificultad_ tiene valor 1
 
 El CPU va a jugar la primera pieza que pueda, para ello compara los numeros de cada pieza del jugador con los numeros de las fichas en los extremos del tablero.
 
-La comparación se repite porque para representar una ficha girada (cambiar _numero1_ y _numero2_) se cambia el signo al numero de la pieza, o sea, la pieza 3 y la pieza -3 tienen los mismos numeros pero trocados de atributo 
+La comparación se repite porque para representar una ficha girada (cambiar _numero1_ y _numero2_) se cambia el signo al numero de la pieza, o sea, la pieza 3 y la pieza -3 tienen los mismos numeros pero cambiados de atributo 
 
 Se hace uso de la variable _repetición_ para asegurar de que solo se haga una jugada, siendo que el bucle **for** hace la jugada y vuelve a ordenar el vector de las fichas del jugador una vez colocada la pieza
 
