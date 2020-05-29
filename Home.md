@@ -1,4 +1,5 @@
-### Proyecto de Grupo "Dominó"
+![](https://github.com/aigora/twE105_1920-los_otros/blob/master/logo.png)
+
 
 El proyecto de Dominó tiene como objetivo crear una aplicacíon que permita al utilizador jugar dominó contra varios jugadores automáticos (1-3 CPUs). Para ello hace uso de un programa principal, el menu de juego, donde se introduce los datos de la partida (número de jugadores, dificultad del CPU o si se desea reanudar una partida dejada a medio).
 
