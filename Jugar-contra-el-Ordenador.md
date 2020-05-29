@@ -272,7 +272,7 @@ ficha mododificil(ficha fichas[], int jugador[], int tablero[], int *contadortab
 ```
 Esta funcion ordena las piezas en un vector por orden de prioridad para ser jugadas (escogiendo la más alta posible en el caso de que pueda jugar). La decision de como jugar cada ficha (para medir la prioridad de esa jugada) se hace mediante una comparación de los valores de _jugabilidad_derecha_ y _jugabilidad_izquierda_ (hay un documento explicando como se define la jugada dependiendo de los respectivos valores)
 
-[Combinaciones](https://github.com/aigora/twE105_1920-los_otros/master/Distintas combinaciones.pdf)
+[Combinaciones](https://github.com/aigora/twE105_1920-los_otros/blob/master/Combinaciones.pdf)
 
 Una vez definida la jugada (usando la función **comparador** para los casos documentados en el enlace) se hace uso de la función **buscador_prioridad** con los dos numeros que definen la prioridad de una jugada (el numero que se queda de fuera, intentando cerrar el tablero a los demás, y el numero del tablero al que se tapa, para que el jugador no se quede sin oportunidad de jugar)
 
