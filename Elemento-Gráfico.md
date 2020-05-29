@@ -3,7 +3,7 @@ La versión inicial del programa ponia en la consola una representación del tab
 
 [TestRatón](https://github.com/aigora/twE105_1920-los_otros/blob/master/TestRat%C3%B3n.cpp)
 
-Se empieza por inicializar todas las funcionalidades de SDL y se crea el objeto de la ventana, en el que de colocarán otros objetos del tipo SDL_Surface, superficies que permiten cargar y mover imagenes dentro de la ventana por medio de bases rectangulares definidas dentro de la ventana, de tipo SDL_Rect (con atributos de anchura, alto y coordenadas (x,y) en la pantalla)
+Se empieza por inicializar todas las funcionalidades de SDL y se crea el objeto de la ventana de tipo SDL_Window , en el que de colocarán otros objetos del tipo SDL_Surface, superficies que permiten cargar y mover imagenes dentro de la ventana por medio de bases rectangulares definidas dentro de la ventana, de tipo SDL_Rect (con atributos de anchura, alto y coordenadas (x,y) en la pantalla)
 ```
     SDL_Surface *fondo=NULL;
     SDL_Surface *turnoimagen=NULL;
