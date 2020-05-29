@@ -1,6 +1,6 @@
 ### Lectura de Ficheros
 
-La función **modomultijugador** se inicializa con un conjunto de parametros (el numero de jugadores y la dificultad) que son introducidos en el menu para empezar una nueva partida. No obstante, si se quiere continuar donde se ha dejado la ultima partida se puede usar el fichero partida.txt para cargar los valores de una partida dejada a medio mediante el siguiente trozo de código
+La función **modomultijugador** se inicializa con un conjunto de parametros (el número de jugadores y la dificultad) que son introducidos en el menu para empezar una nueva partida. No obstante, si se quiere continuar donde se ha dejado la última partida se puede usar el fichero partida.txt para cargar los valores de una partida dejada a medias mediante el siguiente trozo de código
 
 ```
 if(cargar==2)
@@ -50,7 +50,7 @@ if(cargar==2)
 				ganador=cargarpartida[i];
 		}
 ```
-Aqui en lugar de usar las funciones documentadas en "Bases del Programa" y "Bases del Programa 2" el programa saca valores ordenados del fichero y los guarda como el estado de la partida en el momento de cierre, empezando directamente la fase de desarollo de la partida documentada en "Bases del Programa 3"
+Aqui en lugar de usar las funciones documentadas en "Bases del Programa" y "Bases del Programa 2" el programa saca valores ordenados del fichero y los guarda como el estado de la partida en el momento de cierre, empezando directamente la fase de desarrollo de la partida documentada en "Bases del Programa 3"
 
 ### Escritura de Ficheros
 
