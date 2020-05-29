@@ -1,4 +1,4 @@
-###Lectura de Ficheros
+### Lectura de Ficheros
 
 La función **modomultijugador** se inicializa con un conjunto de parametros (el numero de jugadores y la dificultad) que son introducidos en el menu para empezar una nueva partida. No obstante, si se quiere continuar donde se ha dejado la ultima partida se puede usar el fichero partida.txt para cargar los valores de una partida dejada a medio mediante el siguiente trozo de código
 
