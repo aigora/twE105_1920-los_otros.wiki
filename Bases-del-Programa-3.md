@@ -1,6 +1,6 @@
 ### Desarollo de la partida una vez terminado el primer turno
 
-Como ya se ha jugado la primera ficha en el tablero, ahora los jugadores juegan por turnos colocando piezas con numero igual al de uno de los margenes del tablero o robando piezas del pozo (si no pueden jugar).
+Como ya se ha jugado la primera ficha en el tablero, ahora los jugadores juegan por turnos colocando piezas con número igual al de uno de los márgenes del tablero o robando piezas del pozo (si no pueden jugar).
 ```
 do //este bucle contiene el desarrollo de la partida
 	{
@@ -68,9 +68,9 @@ do //este bucle contiene el desarrollo de la partida
 
 Más adelante se cubre la parte del elemento gráfico, en esta página esas lineas han sido quitadas para facilitar la lectura y explicación del programa.
 
-Como se puede observar en el programa arriba, se hace uso de la funcion **siguienteturno** para pasar de jugador.
+Como se puede observar en el programa de arriba, se hace uso de la funcion **siguienteturno** para pasar de jugador.
 
-La verificación de la variable repetición se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que se pasa el turno tres veces y nadie puede colocar en el tablero, entonces se atribuye victoria automática al ultimo jugador que ha colocado.
+La verificación de la variable _repeticion_ se debe a la regla del dominó en la que si un jugador juega en su turno y todos los demás jugadores no pueden colocar ficha, de manera que se pasa el turno tres veces y nadie puede colocar en el tablero, entonces se atribuye victoria automática al ultimo jugador que ha colocado. Por tanto, si un jugador no ha puesto ficha, el final de la partida está mas cerca.
 
 En el turno del jugador 1 se permite al utilizador del programa introducir su jugada o en caso de no poder hacerlo robar una pieza del pozo (si todavía queda alguna, caso contrario simplesmente se pasa el turno).
 
@@ -250,4 +250,4 @@ case 0: // turno del jugador 1
 						ganador=1;
 
 ```
-Aqui se ve como el jugador puede seleccionar su jugada o pasar turno dependiendo de si sus fichas permiten una jugada, y en el caso de que no se pueda jugar, y si se puede robar, las regas obligan al jugador a hacerlo
+Aqui se ve como el jugador puede seleccionar su jugada o pasar turno dependiendo de si sus fichas permiten una jugada, y en el caso de que no se pueda jugar, y si se puede robar, las reglas obligan al jugador a hacerlo
