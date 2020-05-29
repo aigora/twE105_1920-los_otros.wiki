@@ -9,7 +9,8 @@ do //este bucle contiene el desarrollo de la partida
 			switch(turno)
 			{
 				case 0: // turno del jugador 1
-					// aqui va la parte del jugador local, la quito para facilidad de lectura y explicación
+
+					//AQUI VA LA PARTE DEL JUGADOR LOCAL, LA QUITO PARA FACILIDAD DE LECTURA Y EXPLICACIÓN
 
 
 &contadortableroizquierda, contadorpozo, &repeticion, &final);
