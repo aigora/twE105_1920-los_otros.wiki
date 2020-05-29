@@ -6,7 +6,7 @@ En el programa, para que el tablero, el pozo y los jugadores tengan piezas, en l
 ficha fichas[29];
 
 ```
-que va a contener a todas las fichas del juego (28) más un objeto auxiliar del programa. esto nos permite crear el programa de modo a que las fichas de los jugadores son numeros que indican la posición del objeto correspondiente en el vector **fichas**, permitiendo el uso de vectores de tipo entero.
+que va a contener a todas las fichas del juego (28) más un objeto auxiliar del programa. Esto nos permite crear el programa de modo a que las fichas de los jugadores son números que indican la posición del objeto correspondiente en el vector **fichas**, permitiendo el uso de vectores de tipo entero.
 ```
 
 int fichasjugador1[28]={0}; // vector donde voy a almacenar las fichas del jugador 1
@@ -17,9 +17,9 @@ int tablero[55]={0}; // vector donde voy a ir almacenando las fichas ya jugadas
 int pozo[28]={0}; // este vector contrendra las fichas que no se hayan repartido al principio de la partida
 
 ```
-Aqui puede parecer raro que un el vector **tablero** hecho para contener los numeros de 28 piezas totales tenga de tamaño 55, esto permite que en el vector se guarde las posiciones de las piezas sin tener que cambiar el orden de cada vez que se juega a la izquierda (dado que habría que mover todo una posicion para que la ficha jugada quedara la primera a la izquierda)
+Aqui puede parecer raro que un el vector **tablero** hecho para contener los números de 28 piezas totales tenga de tamaño 55, esto permite que en el vector se guarde las posiciones de las piezas sin tener que cambiar el orden cada vez que se juega a la izquierda (dado que habría que mover todo una posicion para que la ficha jugada quedara la primera a la izquierda). Su principal utilidad es que, a la hora de mostrar las fichas por pantalla en el elemento gráfico, ocupen siempre la misma posición en la pantalla.
 
-Una vez creadas las fichas en el vector, un bucle las reparte por el numero de jugadores de la partida y por el pozo
+Una vez creadas las fichas en el vector, un bucle las reparte entre el número de jugadores de la partida y el pozo:
 ```
 
 srand(time(NULL));
@@ -38,7 +38,7 @@ srand(time(NULL));
 			valores[i]=aleatorio;
 		}
 ``` 
-Se genera los valores de 1 a 28 en un orden aleatorio y se guardan para repartir por los jugadores en el bucle siguiente
+Se generan valores de 1 a 28 en un orden aleatorio y sin repetición, guardándolos para repartir entrelos jugadores en el bucle siguiente
 
 ```
 
