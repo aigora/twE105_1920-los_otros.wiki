@@ -2,7 +2,7 @@
 
 Una vez repartidas las fichas, según las reglas del dominó juega primero el jugador que tenga en su mano la pieza que suma más puntos (sumando sus dos números).
 
-Para determinar el turno de jugada se emplea la función **fichaalta**, que busca la ficha más alta en juego
+Para determinar el turno de jugada se emplea la función **fichaalta**, que busca la ficha más alta en juego, es decir, busca la que tiene asociada el número más alto
 ```
 
 int fichaalta(int fichasjugador1[], int fichasjugador2[], int fichasjugador3[], int fichasjugador4[])
@@ -23,7 +23,7 @@ int fichaalta(int fichasjugador1[], int fichasjugador2[], int fichasjugador3[], 
 }
 
 ```
-y el numero de la ficha es usado en la funcion **primerturno** para que el jugador que tiene la ficha más alta juegue primero (y juegue esa ficha)
+y el número de la ficha es usado en la función **primerturno** para que el jugador que tiene la ficha más alta juegue primero (y juegue esa ficha)
 
 ```
 int primerturno(int fichasjugador1[], int fichasjugador2[], int fichasjugador3[], int fichasjugador4[], int fichagrande)
@@ -43,7 +43,7 @@ int primerturno(int fichasjugador1[], int fichasjugador2[], int fichasjugador3[]
 }
 
 ```
- una vez localizado el jugador que tiene la ficha, un bucle en la funcion principal **modomultijugador** trata de colocar la ficha en el tablero y quitarla de la mano del jugador que la tiene
+Una vez localizado el jugador que tiene la ficha más alta, un bucle en la funcion principal **modomultijugador** trata de colocar la ficha en el tablero y quitarla de la mano del jugador que la tiene
 
 ```
 
