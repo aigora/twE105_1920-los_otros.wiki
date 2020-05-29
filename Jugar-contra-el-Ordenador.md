@@ -1,6 +1,6 @@
 Para jugar contra CPUs, al iniciar el programa se introduce la dificultad que se desea, sea Fácil (para que los jugadores hagan jugadas menos estratégicas) o Difícil (para que jueguen a un nivel más avanzado)
 
-la jugada del CPU se hace mediante la función **desarollo** con el argumento _dificultad_
+la jugada del CPU se hace mediante la función **desarrollo** con el argumento _dificultad_
 ```
 void desarrollo(ficha fichas[], int jugador[], int tablero[], int *contadortableroderecha, int *contadortableroizquierda, int *repeticion, int *final, int dificultad);
 ```
@@ -9,9 +9,9 @@ void desarrollo(ficha fichas[], int jugador[], int tablero[], int *contadortable
 ### Modo Fácil
 La variable _dificultad_ tiene valor 1
 
-El CPU va a jugar la primera pieza que pueda, para ello compara los numeros de cada pieza del jugador con los numeros de las fichas en los extremos del tablero.
+El CPU va a jugar la primera pieza que pueda, para ello compara los números de cada pieza del jugador con los números de las fichas en los extremos del tablero.
 
-La comparación se repite porque para representar una ficha girada (cambiar _numero1_ y _numero2_) se cambia el signo al numero de la pieza, o sea, la pieza 3 y la pieza -3 tienen los mismos numeros pero cambiados de atributo 
+La comparación se repite porque para representar una ficha girada (cambiar _numero1_ y _numero2_) se cambia el signo al número de la pieza, o sea, la pieza 3 y la pieza -3 tienen los mismos números pero cambiados de atributo 
 
 Se hace uso de la variable _repetición_ para asegurar de que solo se haga una jugada, siendo que el bucle **for** hace la jugada y vuelve a ordenar el vector de las fichas del jugador una vez colocada la pieza
 
@@ -79,7 +79,7 @@ for(i=0; i<27; i++)
 ```
 ### Modo Difícil
 
-La parte de la función **desarollo** para dificultad Difícil tiene una estructura distinta debido a que es la integración de un programa hecho por separado
+La parte de la función **desarrollo** para dificultad Difícil tiene una estructura distinta debido a que es la integración de un programa hecho por separado
 ```
 if(dificultad==2) // se ejecuta el modo dificil
 	{
@@ -103,7 +103,7 @@ Se usa las funciones **colocarderecha** y **colocarizquierda** del jugador local
 ```
 ficha mododificil(ficha fichas[], int jugador[], int tablero[], int *contadortableroderecha, int *contadortableroizquierda);
 ```
-la función **mododificil** fuinciona de la siguiente forma: 
+la función **mododificil** funciona de la siguiente forma: 
 
 ```
 ficha mododificil(ficha fichas[], int jugador[], int tablero[], int *contadortableroderecha, int *contadortableroizquierda)
