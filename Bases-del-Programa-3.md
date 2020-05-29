@@ -1,4 +1,4 @@
-### Desarollo de la partida una vez terminado el primer turno
+### Desarrollo de la partida una vez terminado el primer turno
 
 Como ya se ha jugado la primera ficha en el tablero, ahora los jugadores juegan por turnos colocando piezas con número igual al de uno de los márgenes del tablero o robando piezas del pozo (si no pueden jugar).
 ```
