@@ -1,7 +1,7 @@
 ### Uso de SDL
 La versión inicial del programa ponia en la consola una representación del tablero y de las fichas de cada jugador con caracteres simulando una versión gráfica, pero una vez completado el funcionamiento interno del programa se ha usado la biblioteca de SDL para crear una ventana gráfica que representara el tablero, complementada después con el codigo de la prueba de concepto TestRatón
 
-[Test_Ratón](https://github.com/aigora/twE105_1920-los_otros/blob/master/TestRat%C3%B3n.cpp)
+[TestRatón](https://github.com/aigora/twE105_1920-los_otros/blob/master/TestRat%C3%B3n.cpp)
 
 Se empieza por inicializar todas las funcionalidades de SDL y se crea el objeto de la ventana, en el que de colocarán otros objetos del tipo SDL_Surface, superficies que permiten cargar y mover imagenes dentro de la ventana por medio de bases rectangulares definidas dentro de la ventana, de tipo SDL_Rect (con atributos de anchura, alto y coordenadas (x,y) en la pantalla)
 ```
