@@ -274,14 +274,14 @@ Esta funcion ordena las piezas en un vector por orden de prioridad para ser juga
 
 [Documento](https://github.com/aigora/twE105_1920-los_otros/master/Images/documento.pdf)
 
-Una vez definida la jugada (usando la función **comparador** para los casos documentados en el enlace) se hace uso de la función **buscador_prioridad** con los dos numeros que definen la prioridad de una jugada (el numero que se queda de fuera, intentando cerrar el tablero a los demás, y el numero del tablero al que se tapa, para que eljugador no se quede sin oportunidad de jugar)
+Una vez definida la jugada (usando la función **comparador** para los casos documentados en el enlace) se hace uso de la función **buscador_prioridad** con los dos numeros que definen la prioridad de una jugada (el numero que se queda de fuera, intentando cerrar el tablero a los demás, y el numero del tablero al que se tapa, para que el jugador no se quede sin oportunidad de jugar)
 
 ```
 int buscador_prioridad(int numero,ficha fichas[], int fichasjugador[], int tablero[]);
 int comparador(int numero_1, int numero_2,ficha fichas[], int fichasjugador[], int tablero[]);
 ```
 
-La prioridad de los numeros mencionados viene dada por el numero de veces que han aparecido en juego y en la mano del jugador, así que dad que queremos jugar fichas con numeros de los que queden poco, se considera la prioridad el numero de veces totales que aparece ese numero (hasta un maximo de 7 contando con la mano del jugador) sumado al otro (para que se analicen las prioridades de _numero_pieza_ y _numero_tablero_ y el máximo total sea 14 (7 repeticiones de un mismo numero más 7 del otro))
+La prioridad de los numeros mencionados viene dada por el numero de veces que han aparecido en juego y en la mano del jugador, así que dado que queremos jugar fichas con numeros de los que queden poco, se considera la prioridad el numero de veces totales que aparece ese numero (hasta un maximo de 7 contando con la mano del jugador) sumado al otro (para que se analicen las prioridades de _numero_pieza_ y _numero_tablero_ y el máximo total sea 14 (7 repeticiones de un mismo numero más 7 del otro))
 
 ```
 int buscador_prioridad(int numero, ficha fichas[], int jugador[], int tablero[]) // esta funcon busca las veces que un numero ha sido jugado, su prioridad
