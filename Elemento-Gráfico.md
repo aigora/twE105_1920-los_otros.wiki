@@ -45,7 +45,7 @@ void imprimirfondo(SDL_Surface *fondo, SDL_Surface *turnoimagen, SDL_Surface *wi
 void imprimirtablero(SDL_Surface *tablerografico[], SDL_Surface *windowSurface, SDL_Rect desttablero[], int tablero[]);
 ```
 
-Estas sirven para representar los cambios del desarollo de la partida, imprimiendo las piezas que van siendo colocadas en el tablero y representando las piezas en la mano de los jugadores
+Estas sirven para representar los cambios del desarrollo de la partida, imprimiendo las piezas que van siendo colocadas en el tablero y representando las piezas en la mano de los jugadores
 
 ```
 void imprimirfichas4jugadores(SDL_Surface *ficha1[], SDL_Surface *ficha2[], SDL_Surface *ficha3[], SDL_Surface *ficha4[], SDL_Surface *windowSurface, SDL_Rect dest1[], SDL_Rect dest2[], SDL_Rect dest3[], SDL_Rect dest4[], int jugador1[], int jugador2[], int jugador3[], int jugador4[])
