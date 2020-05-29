@@ -89,4 +89,4 @@ En esta prueba se puede observar que el programa espera a un evento detectado po
                         }
                     } while((posibilidad==0&&eleccion==1)||(eleccion==0));
 ```
-Mediante esta adaptación de la prueba de concepto se logra introducir los valores que antes se introducian mediante la consola por medio del ratón, haciendo el juego más desarollado y interactivo
+Mediante esta adaptación de la prueba de concepto se logra introducir los valores que antes se introducian mediante la consola por medio del ratón, haciendo el juego más desarrollado y interactivo
